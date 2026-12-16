@@ -1,48 +1,65 @@
-import { useState } from 'react'
 import { profile } from '../data/profile'
-import { Footer } from '../components/Footer'
-import { MenuOverlay } from '../components/MenuOverlay'
 import type { View } from '../App'
 
-const tags = [profile.name, profile.role, profile.location.replace('Based in ', '')]
+const items: { label: string; view: View }[] = [
+  { label: 'Home', view: 'home' },
+  { label: 'About', view: 'about' },
+  { label: 'Contact', view: 'contact' },
+]
+
+function ArrowIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none">
+      <path
+        d="M7 7v7a2 2 0 0 0 2 2h8m0 0-4-4m4 4-4 4"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
 
 export function HomePage({ onNavigate }: { onNavigate: (view: View) => void }) {
-  const [menuOpen, setMenuOpen] = useState(false)
-
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="flex items-center justify-between px-6 py-4 text-sm text-ink sm:px-10">
-        <span className="uppercase tracking-[0.08em]">[{profile.company}]</span>
-        <button
-          onClick={() => setMenuOpen(true)}
-          className="uppercase tracking-[0.08em]"
-        >
-          Menu
-        </button>
+      <header className="px-6 py-4 text-sm sm:px-10">
+        <span>[{profile.company}]</span>
       </header>
 
-      <main className="flex flex-1 flex-col items-center justify-center gap-8 px-6 py-20 text-center sm:py-28">
-        <h1 className="text-6xl font-black uppercase leading-none tracking-tight sm:text-8xl lg:text-9xl">
-          [{profile.company}]
-        </h1>
+      <div className="flex-1 px-6 sm:px-10">
+        <p className="mt-6 text-xs uppercase tracking-[0.2em] text-ink/40">Menu</p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          {tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full border border-line px-5 py-2 text-xs uppercase tracking-[0.08em] text-ink/80 sm:text-sm"
+        <nav className="mt-6 flex flex-col gap-2">
+          {items.map((item) => (
+            <button
+              key={item.view}
+              onClick={() => onNavigate(item.view)}
+              className={`text-left text-4xl font-bold uppercase leading-tight transition-colors sm:text-6xl ${
+                item.view === 'home' ? 'text-ink' : 'text-ink/35 hover:text-ink/70'
+              }`}
             >
-              {tag}
-            </span>
+              {item.label}
+            </button>
           ))}
+        </nav>
+
+        <div className="mt-12 space-y-1 text-sm text-ink/60">
+          <a href={`mailto:${profile.email}`} className="block transition-colors hover:text-ink">
+            {profile.email}
+          </a>
+          <p>{profile.website}</p>
         </div>
-      </main>
+      </div>
 
-      <Footer className="px-6 py-4 sm:px-10" />
-
-      {menuOpen && (
-        <MenuOverlay current="home" onNavigate={onNavigate} onClose={() => setMenuOpen(false)} />
-      )}
+      <button
+        onClick={() => onNavigate('contact')}
+        className="flex items-center justify-center gap-3 border-t border-line bg-white/5 px-6 py-5 text-sm uppercase tracking-[0.15em] transition-colors hover:bg-white/10"
+      >
+        <ArrowIcon />
+        Contact Us
+      </button>
     </div>
   )
 }
