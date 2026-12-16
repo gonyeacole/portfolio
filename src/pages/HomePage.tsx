@@ -56,7 +56,7 @@ export function HomePage({ onNavigate }: { onNavigate: (view: View) => void }) {
 
       <button
         onClick={() => onNavigate('contact')}
-        className="flex items-center justify-center gap-3 border-t border-line bg-white/5 px-6 py-5 text-sm uppercase tracking-[0.15em] transition-colors hover:bg-white/10"
+        className="flex items-center justify-center gap-3 border-t border-line bg-ink/5 px-6 py-5 text-sm uppercase tracking-[0.15em] transition-colors hover:bg-ink/10"
       >
         <ArrowIcon />
         Contact Us
