@@ -13,7 +13,13 @@ export function AboutPage({ onNavigate }: { onNavigate: (view: View) => void }) 
             onClick={() => onNavigate('home')}
             className="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
           >
-            WORKS
+            HOME
+          </button>
+          <button
+            onClick={() => onNavigate('work')}
+            className="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+          >
+            WORK
           </button>
           <button
             onClick={() => onNavigate('contact')}

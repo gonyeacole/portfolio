@@ -3,6 +3,7 @@ import type { View } from '../App'
 
 const items: { label: string; view: View }[] = [
   { label: 'Home', view: 'home' },
+  { label: 'Work', view: 'work' },
   { label: 'About', view: 'about' },
   { label: 'Contact', view: 'contact' },
 ]
