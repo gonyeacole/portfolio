@@ -1,24 +1,23 @@
+import { useState } from 'react'
 import { profile } from '../data/profile'
 import { Footer } from '../components/Footer'
+import { MenuOverlay } from '../components/MenuOverlay'
 import type { View } from '../App'
 
 const tags = [profile.name, profile.role, profile.location.replace('Based in ', '')]
 
 export function HomePage({ onNavigate }: { onNavigate: (view: View) => void }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+
   return (
     <div className="flex min-h-screen flex-col">
       <header className="flex items-center justify-between px-6 py-4 text-sm text-ink sm:px-10">
+        <span className="uppercase tracking-[0.08em]">[{profile.company}]</span>
         <button
-          onClick={() => onNavigate('home')}
+          onClick={() => setMenuOpen(true)}
           className="uppercase tracking-[0.08em]"
         >
-          Work
-        </button>
-        <button
-          onClick={() => onNavigate('contact')}
-          className="uppercase tracking-[0.08em]"
-        >
-          Contact
+          Menu
         </button>
       </header>
 
@@ -37,24 +36,13 @@ export function HomePage({ onNavigate }: { onNavigate: (view: View) => void }) {
             </span>
           ))}
         </div>
-
-        <nav className="flex gap-6 text-xs uppercase tracking-[0.1em]">
-          <button
-            onClick={() => onNavigate('about')}
-            className="text-ink/50 underline decoration-transparent underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/40"
-          >
-            About
-          </button>
-          <button
-            onClick={() => onNavigate('contact')}
-            className="text-ink/50 underline decoration-transparent underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/40"
-          >
-            Contact
-          </button>
-        </nav>
       </main>
 
       <Footer className="px-6 py-4 sm:px-10" />
+
+      {menuOpen && (
+        <MenuOverlay current="home" onNavigate={onNavigate} onClose={() => setMenuOpen(false)} />
+      )}
     </div>
   )
 }
